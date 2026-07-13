@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piattaforma Didattica Zootecnica - UniPa / ITS</title>
+    <style>
+        /* DESIGN SYSTEM - UNIVERSITÀ DEGLI STUDI DI PALERMO BRAND STYLING */
+        :root {
+            --unipa-blue: #003366;
+            --unipa-gold: #FFCC00;
+            --unipa-dark: #1a1a1a;
+            --unipa-light: #f4f6f9;
+            --unipa-white: #ffffff;
+            --success-color: #2e7d32;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--unipa-light);
+            color: var(--unipa-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--unipa-blue);
+            color: var(--unipa-white);
+            border-bottom: 4px solid var(--unipa-gold);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: var(--unipa-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--unipa-white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--unipa-gold);
+            color: var(--unipa-blue);
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--unipa-blue), #002244);
+            color: var(--unipa-white);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero-section h2 {
+            color: var(--unipa-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* APP CONTENT CARD SECTIONS */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                font-size: 0.9rem;
+                gap: 0.5rem;
+            }
+        }
+
+        .card {
+            background-color: var(--unipa-white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--unipa-blue);
+        }
+
+        .card h3 {
+            color: var(--unipa-blue);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--unipa-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .specie-badge {
+            background-color: var(--unipa-gold);
+            color: var(--unipa-blue);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* INTERACTIVE QUIZ INTERFACE */
+        .quiz-container {
+            background-color: var(--unipa-white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+            border: 2px solid var(--unipa-gold);
+        }
+
+        .quiz-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--unipa-light);
+            border: 1px solid #ccc;
+            padding: 1rem;
+            text-align: left;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            font-weight: bold;
+            padding: 0.5rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* COMPARATIVE TABLE STYLING */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: var(--unipa-white);
+        }
+
+        th, td {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--unipa-blue);
+            color: var(--unipa-white);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--unipa-light);
+        }
+
+        footer {
+            background-color: var(--unipa-blue);
+            color: var(--unipa-white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            border-top: 4px solid var(--unipa-gold);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <h1>Università degli Studi di Palermo</h1>
+                <p>Supporto Didattico Digitale - Istituti Tecnici Superiori</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-target="riproduttore">Riproduttore</a></li>
+                    <li><a href="#" class="nav-link" data-target="genetica">Genetica</a></li>
+                    <li><a href="#" class="nav-link" data-target="nutrizione">Nutrizione & Digestione</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="hero-section">
+            <h2>Principi di Fisiologia, Alimentazione e Genetica Animale</h2>
+            <p>Piattaforma interattiva basata sui programmi di Zootecnia. Utilizza il menu superiore per esplorare le macro-aree di studio.</p>
+        </section>
+
+        <section id="riproduttore" class="content-section active">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Anatomia e Fisiologia Maschile</h3>
+                    <p>Gli organi deputati alla riproduzione maschile hanno l'obiettivo di produrre e depositare il seme[cite: 1].</p>
+                    <ul>
+                        <li><strong>Testicoli:</strong> preposti alla spermatogenesi (nei tubuli seminiferi contorti) e alla secrezione di testosterone[cite: 1, 2]. Richiedono una posizione esterna per garantire la termoregolazione testicolare[cite: 1, 2].</li>
+                        <li><strong>Vie spermatiche:</strong> includono i tubuli retti, la rete testis, l'epididimo (maturazione degli spermatozoi) e il dotto deferente[cite: 5, 6].</li>
+                        <li><strong>Ghiandole annesse:</strong> tra cui le ghiandole bulboretrali che emettono un secreto alcalino pre-eiaculatorio per neutralizzare l'acidità dell'uretra e lubrificare[cite: 7, 8].</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Anatomia Comparata del Pene e Liquido Seminale</h3>
+                    <span class="specie-badge">Bovino / Ovino</span> Testicoli verticali e pene di tipo fibro-elastico a scarsa espansione con presenza di S peniena[cite: 2, 10].<br>
+                    <span class="specie-badge">Suino</span> Testicoli obliqui orientati caudo-ventralmente; pene fibro-elastico con glande a spirale[cite: 2, 10]. Produzione di eiaculato ad alto volume ma bassa concentrazione[cite: 10].<br>
+                    <span class="specie-badge">Equini</span> Pene di tipo muscolo-cavernoso ad elevata espansione erettile[cite: 10].
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Apparato Genitale Femminile e Mammella</h3>
+                <p>Comprende le ovaie (gonadi responsabili della produzione di ovociti e ormoni), gli ovidutti, le corna uterine, l'utero, la vagina e la vulva[cite: 41, 42, 43].</p>
+                <p>L'utero presenta tre tonache istologiche: il perimetrio esterno, il miometrio muscolare liscio e l'<strong>endometrio</strong> riccamente ghiandolare che nutre gli spermatozoi, lo zigote e successivamente il feto[cite: 27, 28, 45, 46].</p>
+                <p><strong>Anatomia della Mammella:</strong> Ghiandole cutanee specializzate la cui disposizione in paia varia per specie: 1 paio in pecora, capra e cavalla; 2 paia nella vacca; 6-7 paia nella scrofa e nella coniglia[cite: 30, 49, 50].</p>
+            </div>
+        </section>
+
+        <section id="genetica" class="content-section">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Leggi di Mendel in Zootecnia</h3>
+                    <p>La genetica mendeliana studia la trasmissione dei caratteri[cite: 51].</p>
+                    <ul>
+                        <li><strong>Definizioni Chiave:</strong> Gli individui possono essere Omozigoti (AA o aa) o Eterozigoti (Aa)[cite: 51].</li>
+                        <li><strong>Prima Legge:</strong> Segregazione degli alleli.</li>
+                        <li><strong>Seconda Legge:</strong> Assortimento indipendente dei geni su caratteri diversi[cite: 51].</li>
+                        <li><strong>Applicazione pratica:</strong> Nella razza suina <em>Hampshire</em>, il gene per la cinghiatura bianca (W) domina sulla tinta unita (w), e il colore nero (B) domina sul rosso (b)[cite: 51].</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Eccezioni e Genetica Quantitativa</h3>
+                    <p>Non tutti i caratteri zootecnici seguono rapporti mendeliani stretti a causa di eccezioni quali la codominanza, l'allelia multipla, i geni letali e la pleiotropia[cite: 52, 53]. I caratteri produttivi quantitativi (es. produzione di latte) sono influenzati da una moltitudine di geni e dall'interazione con l'ambiente[cite: 54].</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="nutrizione" class="content-section">
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>Fisiologia della Digestione: Monogastrici vs Poligastrici</h3>
+                <p><strong>Alimentazione:</strong> scienza che studia la valutazione, preparazione e somministrazione degli alimenti[cite: 55].</p>
+                <p><strong>Digestione:</strong> processo fisico di sminuzzamento e chimico di scissione di molecole complesse in sostanze semplici assimilabili (amminoacidi, glucosio, acidi grassi)[cite: 33, 130].</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Caratteristica</th>
+                            <th>Monogastrici (Suini, Cavalli)</th>
+                            <th>Poligastrici / Ruminanti (Bovini, Ovini, Caprini)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Struttura Stomaco</strong></td>
+                            <td>Una sola cavità gastrica semplice comunicante tramite Cardia e Piloro[cite: 21, 57].</td>
+                            <td>Suddiviso in 3 prestomaci aghiandolari (Rumine, Reticolo, Omaso) e 1 stomaco ghiandolare (Abomaso)[cite: 22, 57].</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fermentazione Microbica</strong></td>
+                            <td>A valle della digestione enzimatica, principalmente nell'intestino cieco[cite: 34, 131].</td>
+                            <td>A monte, principalmente nel Rumine tramite simbiosi mutualistica microbica[cite: 35, 132].</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Digestione Cellulosa</strong></td>
+                            <td>Scarsa o assente[cite: 26, 58].</td>
+                            <td>Elevata grazie alla microflora del rumine[cite: 26, 58].</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ruminazione</strong></td>
+                            <td>Assente[cite: 26, 58].</td>
+                            <td>Presente: rigurgito, rimasticazione e rideglutizione del bolo[cite: 26, 40].</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Fisiologia e Fermentazioni Ruminali</h3>
+                    <p>Il complesso rumino-reticolare opera in condizioni di stretto anaerobiosi a pH 6.2-6.5 e temperatura di 38-40 °C[cite: 38, 65, 162]. La fermentazione dei carboidrati genera <strong>Acidi Grassi Volatili (AGV)</strong>, che coprono il 60-80% del fabbisogno energetico del ruminante[cite: 66, 68, 69]:</p>
+                    <ul>
+                        <li><strong>Acido acetico:</strong> prevale con diete ricche di foraggi fibrosi[cite: 71].</li>
+                        <li><strong>Acido propionico:</strong> precursore per la gluconeogenesi[cite: 71].</li>
+                        <li><strong>Acido butirrico:</strong> costituente energetico e lipidico[cite: 71].</li>
+                    </ul>
+                    <p>I processi fermentativi generano anche grandi volumi di gas (CO2 e CH4), eliminati tramite l'eruttazione[cite: 63, 66, 67]. Un'eccessiva ingestione di leguminose giovani può intrappolare i gas formando schiuma, causando la patologia del <em>meteorismo</em>[cite: 71, 72].</p>
+                </div>
+                <div class="card">
+                    <h3>Metabolismo e Nutrizione nei Giovani</h3>
+                    <p><strong>Proteine:</strong> Nel rumine subiscono deaminazione producendo ammoniaca (NH3), utilizzata dai microbi per generare proteine microbiche ad alto valore biologico[cite: 70, 73].</p>
+                    <td><strong>Lipidi:</strong> Subiscono idrogenazione microbica nel rumine (i grassi insaturi vengono trasformati in saturi)[cite: 74, 165]. Valori superiori al 6-8% di grassi nella dieta deprimono l'attività batterica[cite: 74, 165].</td>
+                    <p style="margin-top:0.5rem;"><strong>Animali giovani:</strong> Nei ruminanti in fase di allattamento il rumine non è sviluppato; la digestione è prevalentemente abomasale tramite rennina, pepsina e HCl[cite: 75, 165]. Il passaggio a sistema poligastrico completo si conclude a 4-5 mesi[cite: 75, 165].</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quiz-container">
+            <div class="quiz-header">
+                <h3>Verifica delle Competenze Interattiva (Autovalutazione ITS)</h3>
+                <p>Rispondi alle domande per verificare la tua comprensione dei moduli didattici.</p>
+            </div>
+            <div id="quiz-block">
+                <p id="question-text" style="font-weight: 600; margin-bottom: 1rem;"></p>
+                <div id="options-block"></div>
+                <div id="quiz-feedback" class="feedback"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Università degli Studi di Palermo - Facoltà di Agraria / Zootecnica</p>
+        <p style="font-size:0.75rem; color:#ccc; margin-top:0.5rem;">Progettato per l'ottimizzazione dell'apprendimento negli Istituti Tecnici Superiori.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. ENGINE DI NAVIGAZIONE SINGLE-PAGE APPLICATION (SPA)
+            const links = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Rimuovi classi attive
+                    links.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+
+                    // Aggiungi classi correnti
+                    link.classList.add('active');
+                    const targetId = link.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // 2. DATA STORAGE DEL QUIZ DIDATTICO (DATI ESTRATTI RIGIDAMENTE DALLA FONTE)
+            const quizData = [
+                {
+                    question: "Quale funzione svolgono le secrezioni delle ghiandole dell'endometrio nell'apparato riproduttore femminile?",
+                    options: [
+                        "Producono gli ovociti secondari all'interno della corticale",
+                        "Nutrono gli spermatozoi, lo zigote e forniscono nutrimento al feto in via di sviluppo",
+                        "Secernono liquido alcalino pre-eiaculatorio per lubrificare l'apice del pene",
+                        "Determinano lo sviluppo della mammella esclusivamente nel periodo giovanile"
+                    ],
+                    correct: 1,
+                    explanation: "L'endometrio rappresenta la mucosa uterina e contiene ghiandole destinate a nutrire spermatozoi, zigote e feto in sviluppo."
+                },
+                {
+                    question: "Quali sono i prodotti principali delle fermentazioni dei carboidrati nel rumine dei poligastrici?",
+                    options: [
+                        "Glucosio puro, saccarosio e amido bypass",
+                        "Rennina, pepsina e acido cloridrico bypass",
+                        "Acidi Grassi Volatili (AGV) come l'acido acetico, propionico e butirrico",
+                        "Ammoniaca liquida e acido lattico puro a pH inferiore a 5.0"
+                    ],
+                    correct: 2,
+                    explanation: "La fermentazione microbica dei carboidrati produce gli Acidi Grassi Volatili (acetico, propionico, butirrico) che forniscono il 60-80% dell'energia all'animale."
+                },
+                {
+                    question: "Cosa accade ai lipidi insaturi introdotti nella dieta di un animale ruminante?",
+                    options: [
+                        "Vengono digeriti completamente nella bocca grazie alla saliva prodotta",
+                        "Subiscono un'elevata idrogenazione da parte dei batteri ruminali, arrivando all'intestino prevalentemente saturi",
+                        "Migliorano l'attività batterica se somministrati in quantità superiori al 15% sulla sostanza secca",
+                        "Vengono trasformati in carboidrati strutturali ligno-cellulosici"
+                    ],
+                    correct: 1,
+                    explanation: "Nel rumine i lipidi insaturi subiscono un processo di idrogenazione microbica che li trasforma in acidi grassi saturi prima dell'arrivo nell'intestino."
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+
+            // 3. GENERATORE INTERATTIVO DI INTERFACCIA UTENTE PER IL QUIZ
+            function loadQuizQuestion() {
+                const quizBlock = document.getElementById('quiz-block');
+                const questionText = document.getElementById('question-text');
+                const optionsBlock = document.getElementById('options-block');
+                const feedbackBlock = document.getElementById('quiz-feedback');
+
+                feedbackBlock.style.display = 'none';
+                optionsBlock.innerHTML = '';
+
+                const currentQuiz = quizData[currentQuestionIndex];
+                questionText.textContent = `Domanda ${currentQuestionIndex + 1}: ${currentQuiz.question}`;
+
+                currentQuiz.options.forEach((option, idx) => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    button.textContent = option;
+                    button.addEventListener('click', () => checkAnswer(idx));
+                    optionsBlock.appendChild(button);
+                });
+            }
+
+            // 4. LOGICA DI VALIDAZIONE E ELABORAZIONE DELLO STATO DEL QUIZ
+            function checkAnswer(selectedIdx) {
+                const currentQuiz = quizData[currentQuestionIndex];
+                const feedbackBlock = document.getElementById('quiz-feedback');
+                
+                feedbackBlock.style.display = 'block';
+                if(selectedIdx === currentQuiz.correct) {
+                    feedbackBlock.style.backgroundColor = '#e8f5e9';
+                    feedbackBlock.style.color = '#2e7d32';
+                    feedbackBlock.textContent = `Corretto! Voto: 30/30. Spiegazione: ${currentQuiz.explanation}`;
+                } else {
+                    feedbackBlock.style.backgroundColor = '#ffebee';
+                    feedbackBlock.style.color = '#c62828';
+                    feedbackBlock.textContent = `Errato. Spiegazione: ${currentQuiz.explanation}`;
+                }
+
+                // Meccanismo di rotazione delle domande didattiche
+                setTimeout(() => {
+                    currentQuestionIndex = (currentQuestionIndex + 1) % quizData.length;
+                    loadQuizQuestion();
+                }, 5000);
+            }
+
+            // Inizializzazione della componente interattiva
+            loadQuizQuestion();
+        });
+    </script>
+</body>
+</html>
